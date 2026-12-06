@@ -1,0 +1,63 @@
+# Gisleini Yoseli Canaría Dueñas 
+# 213022_472
+# Ejercicio 2
+
+
+def Precio_final_producto(producto, categoria_objetivo, umbral_precio, porcentaje_descuento=0.15): 
+    
+    
+    """ Función modular que calcula el precio final de un producto. 
+    - Aplica un 15% de descuento si cumple ambas condiciones: 
+    1. Pertenece a la categoría objetivo. 
+    2. Su precio base es estrictamente mayor al umbral. 
+    
+    """
+    nombre, categoria, precio_base = producto
+
+#Condicional para aplicar el descuento
+    aplico_promo = categoria == categoria_objetivo and precio_base > umbral_precio
+    if aplico_promo:
+        precio_final = precio_base * (1 - porcentaje_descuento)
+    else:
+        precio_final = precio_base
+    return precio_final, aplico_promo
+
+def main(): 
+    # 1. Matriz del menú (7 productos pertenecientes a distintas categorías) 
+    menu = [
+        ["Salmon a la Parrilla", "Platos Fuertes", 18000], 
+        ["Hamburguesa", "Comida Rápida", 9000], 
+        ["Pizza Familiar", "Platos Fuertes", 22000], 
+        ["Currasco en Mantequilla", "Platos Fuertes", 14000],
+        ["Frutos Rojos", "Postres", 6000], 
+        ["Caldo de Pollo", "Entradas", 12000], 
+        ["Robalo al ajillo", "Platos Fuertes", 25000] 
+    ]
+
+    # 2. Configuración de parámetros de la promoción 
+    CATEGORIA_OBJETIVO = "Platos Fuertes" 
+    UMBRAL_PRECIO = 15000 
+    DESCUENTO = 0.15 # 15%
+
+    print("=" * 78)
+    print("       SISTEMA DE GESTIÓN DE MENÚ Y PROMOCIONES - RESTAURANTE") 
+    print("=" * 78) 
+    print(f"Promoción activa: {DESCUENTO*100:.0f}% de descuento en '{CATEGORIA_OBJETIVO}'") 
+    print(f"para productos con precio base mayor a ${UMBRAL_PRECIO:.2f}\n")
+
+    print(f"{'Producto':<22} | {'Categoría':<15} | {'Precio Base':<12} | {'Precio Final':<12} | {'Estado':<10}") 
+    print("-" * 78)
+
+    # 3. Procesamiento y presentación de la salida 
+    for producto in menu: 
+        nombre, categoria, precio_base = producto 
+        precio_final, aplico_promo = Precio_final_producto(producto, CATEGORIA_OBJETIVO, UMBRAL_PRECIO, DESCUENTO)
+
+
+        estado = "Promoción aplicada" if aplico_promo else "Sin promoción"
+        print(f"{nombre:<22} | {categoria:<15} | ${precio_base:<12.2f} | ${precio_final:<12.2f} | {estado:<10}")    
+
+    print("=" * 78) 
+
+if __name__ == "__main__":  
+    main()
